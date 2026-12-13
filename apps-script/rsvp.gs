@@ -188,7 +188,7 @@ function _notify_(row, upsert) {
     '',
     '  Your response: ' + (response || '(no specific response chosen)'),
     (message ? '  Your note:     ' + message + '\n' : ''),
-    'Save the date — June 12, 2027 in Chattanooga, TN.',
+    'Save the date — November 19–20, 2027 in Chattanooga, TN.',
     'Formal invitation to follow.',
     '',
     'With love,',

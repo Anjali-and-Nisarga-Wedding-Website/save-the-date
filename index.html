@@ -218,6 +218,7 @@
     gap: 24px;
     color: var(--ink-deep);
   }
+  .date-row span { white-space: nowrap; }
   .date-row .day, .date-row .year {
     font-weight: 300;
     font-size: 32px;
@@ -531,8 +532,8 @@
           <span class="name">Nisarga</span>
         </h2>
         <div class="date-row">
-          <span class="day">12</span>
-          <span class="month">June</span>
+          <span class="day">19–20</span>
+          <span class="month">November</span>
           <span class="year">2027</span>
         </div>
         <p class="location">Chattanooga · Tennessee</p>
@@ -547,7 +548,7 @@
   <div class="modal-overlay" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title" hidden>
     <div class="modal-card">
       <button class="modal-close" id="rsvp-close" type="button" aria-label="Close">&times;</button>
-      <h2 class="modal-title" id="rsvp-modal-title">June 12th, 2027</h2>
+      <h2 class="modal-title" id="rsvp-modal-title">November 19–20, 2027</h2>
       <p class="modal-sub">Chattanooga, TN</p>
       <form id="rsvp-form" novalidate>
         <div class="form-field">
@@ -607,11 +608,11 @@
     var EVENT_TITLE       = 'Anjali & Nisarga — Wedding';
     var EVENT_LOCATION    = 'Chattanooga, TN';
     var EVENT_DESCRIPTION = 'Save the date. Formal invitation to follow.';
-    // All-day on June 12, 2027. iCalendar / Google use end-date EXCLUSIVE.
-    var EVENT_START_YMD = '20270612';
-    var EVENT_END_YMD   = '20270613';
-    var EVENT_START_ISO = '2027-06-12T00:00:00';
-    var EVENT_END_ISO   = '2027-06-13T00:00:00';
+    // All-day, November 19–20, 2027. iCalendar / Google use end-date EXCLUSIVE.
+    var EVENT_START_YMD = '20271119';
+    var EVENT_END_YMD   = '20271121';
+    var EVENT_START_ISO = '2027-11-19T00:00:00';
+    var EVENT_END_ISO   = '2027-11-21T00:00:00';
 
     function pad2(n) { return n < 10 ? '0' + n : '' + n; }
     function utcStamp() {
@@ -650,7 +651,7 @@
         'PRODID:-//Anjali and Nisarga//Save the Date//EN',
         'CALSCALE:GREGORIAN',
         'BEGIN:VEVENT',
-        'UID:save-the-date-20270612@anjali-and-nisarga.github.io',
+        'UID:save-the-date-20271119@anjali-and-nisarga.github.io',
         'DTSTAMP:' + utcStamp(),
         'DTSTART;VALUE=DATE:' + EVENT_START_YMD,
         'DTEND;VALUE=DATE:'   + EVENT_END_YMD,
