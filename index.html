@@ -42,7 +42,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@300;400;500&family=Open+Sans:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -241,17 +241,15 @@
     white-space: nowrap;
   }
   .names .name { letter-spacing: 0.18em; }
-  /* Cancel the letter-spacing after "Anjali"'s last letter so the
-     ampersand sits evenly between the names. */
-  .names .name:first-child { margin-right: -0.18em; }
-  /* Plain Open Sans ampersand, matching the main wedding website. */
   .names .amp {
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Pinyon Script', cursive;
     color: var(--gold);
+    font-size: 70px;
     text-transform: none;
     letter-spacing: 0;
     line-height: 1;
-    font-weight: 300;
+    font-weight: 400;
+    transform: translateY(-4px);
     display: inline-block;
   }
 
