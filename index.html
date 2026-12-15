@@ -17,6 +17,29 @@
 <meta property="og:image:height" content="1680">
 <meta property="og:image:alt" content="Save the date card for Anjali and Nisarga, November 19–20, 2027, Chattanooga, Tennessee">
 <meta name="twitter:card" content="summary_large_image">
+
+<!-- Sets --card-fit (see :root in the <style> below) before first paint and
+     on resize. Placed above the font stylesheet so it runs at once instead
+     of waiting for that stylesheet to load. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var fit;
+    function fitCard() {
+      // 40 = .stage's left + right padding; 1000 = the card's layout width.
+      var next = (root.clientWidth - 40) / 1000;
+      // Skip no-op writes: mobile browsers fire resize whenever the URL
+      // bar shows or hides, and each write restyles the whole page.
+      if (next !== fit) root.style.setProperty('--card-fit', fit = next);
+    }
+    fitCard();
+    window.addEventListener('resize', fitCard);
+    // Measure again once the page is laid out: a desktop scrollbar, if any,
+    // only takes up width by then.
+    document.addEventListener('DOMContentLoaded', fitCard);
+  })();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
@@ -30,12 +53,20 @@
     --gold: #b08d4a;
     --gold-soft: #c9a965;
     --gold-line: #b89859;
-    --card-scale: 1;
+    /* The card is a fixed 1000×1400 layout, transform-scaled.
+       --card-scale-max: the design size at each breakpoint (below).
+       --card-fit: (viewport width − .stage's 2×20px side padding) / 1000px,
+         as a plain number. Set by the script in <head>, because CSS can't
+         divide one length by another in every browser yet.
+       The card renders at the smaller of the two, so it never overflows a
+       narrow phone (e.g. 390px leaves 350px, less than 0.40 × 1000px). */
+    --card-scale-max: 1;
+    --card-scale: min(var(--card-scale-max), var(--card-fit, 1));
   }
-  @media (max-width: 1024px) { :root { --card-scale: 0.72; } }
-  @media (max-width: 768px)  { :root { --card-scale: 0.55; } }
-  @media (max-width: 480px)  { :root { --card-scale: 0.40; } }
-  @media (max-width: 360px)  { :root { --card-scale: 0.34; } }
+  @media (max-width: 1024px) { :root { --card-scale-max: 0.72; } }
+  @media (max-width: 768px)  { :root { --card-scale-max: 0.55; } }
+  @media (max-width: 480px)  { :root { --card-scale-max: 0.40; } }
+  @media (max-width: 360px)  { :root { --card-scale-max: 0.34; } }
 
   html, body {
     margin: 0; padding: 0;
@@ -462,18 +493,28 @@
     line-height: 1;
   }
 
-  /* Mobile: turn the .rsvp-link into a pill button so the rendered
-     tap-target (after the card's scale transform) stays roughly in
-     the 30–50 px range across phone breakpoints. Pill shape echoes
-     the portrait. */
+  /* Mobile: turn the .rsvp-link into a pill button. Pill shape echoes
+     the portrait. The pill is drawn in card units, so it shrinks with
+     the card (about 25–48 px tall across phones); the invisible ::after
+     keeps the tappable area at least 44×44 px whatever the scale. */
   @media (max-width: 768px) {
     .rsvp-link {
+      position: relative;
       display: inline-block;
       padding: 32px 44px;
       border: 1px solid var(--gold-line);
       border-bottom-width: 1px;
       border-radius: 9999px;
       line-height: 1;
+    }
+    .rsvp-link::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width:  max(100%, calc(44px / var(--card-scale)));
+      height: max(100%, calc(44px / var(--card-scale)));
+      transform: translate(-50%, -50%);
     }
     .rsvp-link:hover, .rsvp-link:focus {
       border-color: var(--gold-soft);
